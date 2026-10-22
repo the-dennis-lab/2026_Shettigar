@@ -1,0 +1,70 @@
+{
+  "vendored": "2026-10-22T10:38:52",
+  "source": "C:\\Users\\shettigarn\\Desktop\\git\\ns_sandbox\\src\\arena",
+  "source_repo": "C:\\Users\\shettigarn\\Desktop\\git\\ns_sandbox",
+  "git_commit": "d3ab29c35a1a534b6bdf54d55deb162dbf87d9b9",
+  "git_branch": "main",
+  "git_dirty": true,
+  "git_dirty_files": [
+    "M notebooks/hscam_framesave.ipynb",
+    " M notebooks/plots_manuscript_final_figures_hunting_learning_1b.ipynb",
+    " M notebooks/plots_manuscript_final_figures_hunting_learning_1c.ipynb",
+    " M notebooks/plots_manuscript_hscam_pose_6f.ipynb",
+    " M notebooks/plots_manuscript_hscam_pose_6g.ipynb",
+    " M notebooks/plots_manuscript_manipulations_1b.ipynb",
+    " M notebooks/plots_manuscript_modulo_3.ipynb",
+    "?? analysis_dump/",
+    "?? data/",
+    "?? datatesttodel.csv",
+    "?? notebooks/_pipeline_cache/",
+    "?? notebooks/plots_manuscript_Figure1H_1I_learning_1a.ipynb",
+    "?? notebooks/plots_manuscript_final_figures_hunting_learning_1d.ipynb",
+    "?? notebooks/plots_manuscript_hscam_pose_6h.ipynb",
+    "?? notebooks/plots_manuscript_manipulations_1c.ipynb",
+    "?? notebooks/plots_manuscript_manipulations_1d.ipynb",
+    "?? notebooks/plots_manuscript_manipulations_loudness_1a.ipynb",
+    "?? src/"
+  ],
+  "modules": [
+    "config",
+    "events",
+    "homebase",
+    "homedwell",
+    "io",
+    "ivi",
+    "locomotion",
+    "pose",
+    "preprocess",
+    "session",
+    "visits"
+  ],
+  "needed_by_6i": [
+    "config",
+    "events",
+    "io",
+    "ivi",
+    "pose",
+    "preprocess",
+    "visits"
+  ],
+  "not_needed_by_6i": [
+    "homebase",
+    "homedwell",
+    "locomotion",
+    "session"
+  ],
+  "files": {
+    "bout_type_schematics.svg": "c970ac7db2aa08dc2c59b0a230e6d284a6bc8eeb41e692b962a01fbd4b623d19",
+    "config.py": "44975e38b7f291e38999a29e14642ebf1a28457c88ca0fc3c2a62ae2b44d7fe9",
+    "events.py": "7748e16e11cb690f6a2b7a007f2ed13e802c8daacb8a1333456cea254c22ceae",
+    "homebase.py": "53d75934bc4be493efe5f4a026432faac08c674021bb5d9752cd38daf4bd1c4b",
+    "homedwell.py": "aa1e53a372de8c7e0d6f32da6a9ad5f60bb5d5786bfc9ddefd725a3c093d0ba2",
+    "io.py": "6f5164089ca5dd215ce26a644cb49153c878400e186ac8a75049d1bdd7ba6d5c",
+    "ivi.py": "5f208881784a0d4d73733f3832cad925b48c5f9b6e5996bb6efe83a9806a5eff",
+    "locomotion.py": "f596703c86d69a0f133d0516810743defe5bcefb462735851ce462d03401086d",
+    "pose.py": "1927b912fcdee115717f6188166678fe50ce7b4ea68ec962a3ad8de3592848ca",
+    "preprocess.py": "01d821859c8a1e003332a2757f0a0bf04a8a6edaed78b5ade5ee29cda394cdd8",
+    "session.py": "3588fb15b64dc208d1551050b5a2611eea66620b30cd0fef433f8a095ad0ebbd",
+    "visits.py": "a4e9dae0e3dacc26d64b75872d72bfed54a88d1c27b5c8c1b907667d45d66525"
+  }
+}

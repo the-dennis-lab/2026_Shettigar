@@ -1,0 +1,13 @@
+# 2026_Shettigar — pip alternative to environment.yml
+#
+#     python -m venv .venv
+#     .venv\Scripts\activate          (Windows)   /   source .venv/bin/activate
+#     pip install -r requirements.txt
+#
+# Python 3.11 or newer.  See environment.yml for why each of these is here.
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7
+statsmodels>=0.14
+jupyterlab>=4.0

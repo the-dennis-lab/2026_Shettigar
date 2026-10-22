@@ -1,0 +1,44 @@
+# ===========================================================================
+#  2026_Shettigar — what git ignores
+#
+#  The split: code lives in this repo, data and figures live on the shared
+#  drive.  Everything below is deliberate; the comment says why.
+# ===========================================================================
+
+# --- per-machine configuration ---------------------------------------------
+# The one file each person creates themselves, holding the two paths to the
+# shared drive.  Never committed: the drive letter differs per machine, so a
+# committed copy would break everyone else's clone.  The template IS tracked.
+local_paths.py
+
+# --- data -------------------------------------------------------------------
+# Nothing under data/ is tracked.  ccf/ + hs/ alone are ~482 MB across 145
+# files, past what GitHub should hold, and the small input tables are excluded
+# with them so the rule stays simple.  Normally data/ is not in the clone at
+# all; these lines are here in case someone keeps a local copy beside the code.
+data/
+outputs/
+
+# --- generated --------------------------------------------------------------
+_pipeline_cache/          # §0.2 pickle cache, keyed on the session list
+*.eps
+!docs/**/*.eps
+
+# --- python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# --- jupyter ----------------------------------------------------------------
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+
+# --- editors / OS -----------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

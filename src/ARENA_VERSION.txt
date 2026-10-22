@@ -1,0 +1,9 @@
+arena vendored into this repo
+  when   : 2026-10-22T10:38:52
+  from   : C:\Users\shettigarn\Desktop\git\ns_sandbox\src\arena
+  commit : d3ab29c35a1a534b6bdf54d55deb162dbf87d9b9  branch main
+  dirty  : True   <-- snapshot includes uncommitted changes
+  files  : 12
+
+Full hashes in ARENA_VERSION.json.  This package is a FROZEN COPY:
+edit it in ns_sandbox and re-run vendor_arena.py, never in place.
