@@ -19,7 +19,7 @@
 
 # ---- the data tree ---------------------------------------------------------
 #   Expected to contain zaber_ccf.csv, ccf/, hs/ and the small input CSVs.
-#   Built by scripts/organize_data.py — see the Data section of README.md.
+#   See the Data section of README.md.
 #   Windows: use a raw string, r'Z:\...', so the backslashes are literal.
 DATA_DIR = r'Z:\papers\2026_Shettigar\data'
 
