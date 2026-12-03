@@ -14,7 +14,7 @@ or `pip install -r requirements.txt` (Python 3.11+).
 ### Data
 
 Run `notebooks/00_download_data.ipynb` once. It downloads the data from Figshare into
-`data/` in this repo and writes `local_paths.py`.
+`data/` in this repo and writes `local_paths.py`. Figures are then saved to `data/outputs/`.
 
 If the data is already somewhere else (for example the lab share), skip that notebook,
 copy `local_paths.template.py` to `local_paths.py` and set the two paths:
