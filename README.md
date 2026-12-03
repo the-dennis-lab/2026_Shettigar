@@ -20,11 +20,11 @@ If the data is already somewhere else (for example the lab share), skip that not
 copy `local_paths.template.py` to `local_paths.py` and set the two paths:
 
 ```python
-DATA_DIR = r'Z:\papers\2026_Shettigar\data'       # where the data is
-OUT_ROOT = r'Z:\papers\2026_Shettigar\outputs'    # where figures are written
+DATA_DIR = r'Z:\papers\2026_Shettigar\data'            # where the data is
+OUT_ROOT = r'Z:\papers\2026_Shettigar\data\outputs'    # where figures are written
 ```
 
-`local_paths.py`, `data/` and `outputs/` are not tracked by git.
+`local_paths.py` and `data/` are not tracked by git.
 
 ## Notebooks
 
