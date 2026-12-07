@@ -18,9 +18,13 @@ local_paths.py
 # all; these lines are here in case someone keeps a local copy beside the code.
 data/
 outputs/
+data.zip
+data.part
 
 # --- generated --------------------------------------------------------------
-_pipeline_cache/          # §0.2 pickle cache, keyed on the session list
+# §0.2 pickle cache, keyed on the session list.  (The comment must sit on its
+# own line: git reads anything after a pattern as part of the pattern.)
+_pipeline_cache/
 *.eps
 !docs/**/*.eps
 

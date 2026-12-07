@@ -4,10 +4,11 @@
 #     .venv\Scripts\activate          (Windows)   /   source .venv/bin/activate
 #     pip install -r requirements.txt
 #
-# Python 3.11 or newer.  See environment.yml for why each of these is here.
+# Python 3.9 or newer.  The minimums are the versions the figures were made with
+# (Python 3.9.7).
 numpy>=1.24
-pandas>=2.0
-scipy>=1.10
-matplotlib>=3.7
-statsmodels>=0.14
-jupyterlab>=4.0
+pandas>=1.5
+scipy>=1.9
+matplotlib>=3.6
+statsmodels>=0.13
+jupyterlab
