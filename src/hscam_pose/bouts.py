@@ -351,8 +351,8 @@ def build_merged(bundle, cohort, s, a):
 # ============================================================================
 # §NEW-4  process ALL sessions — diagnostic + rasters (no CSVs)
 # ============================================================================
-SAVE_RASTERS = False    # needs 6g cell 19 (raster_ethogram/raster_clustering/accounting_bar),
-                        # which is intentionally not carried over — no final figure uses it.
+SAVE_RASTERS = False    # the raster functions (raster_ethogram / raster_clustering /
+                        # accounting_bar) are not in this package; no figure uses them.
 
 def process_all(save_rasters=SAVE_RASTERS):
     merged, visits, diag = [], [], []

@@ -9,12 +9,14 @@ conda env create -f environment.yml
 conda activate shettigar2026
 ```
 
-or `pip install -r requirements.txt` (Python 3.11+).
+or `pip install -r requirements.txt` (Python 3.9+).
 
 ### Data
 
-Run `notebooks/00_download_data.ipynb` once. It downloads the data from Figshare into
-`data/` in this repo and writes `local_paths.py`. Figures are then saved to `data/outputs/`.
+Run `notebooks/00_download_data.ipynb` once. It checks the installed packages, downloads the
+data from Figshare into `data/` in this repo and writes `local_paths.py`. Figures are then saved to `data/outputs/`.
+
+Dataset: https://figshare.com/articles/dataset/Shettigar_2026_i_et_al_i_dataset/35223019 (doi 10.6084/m9.figshare.35223019)
 
 If the data is already somewhere else (for example the lab share), skip that notebook,
 copy `local_paths.template.py` to `local_paths.py` and set the two paths:
