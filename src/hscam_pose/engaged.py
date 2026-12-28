@@ -85,7 +85,7 @@ def build_all_engaged_v2(MERGE, VIS, trig_lookup, cohorts=('early_hunting', 'hun
     out = []; M = MERGE[MERGE.cohort.isin(cohorts)]
     for (coh, a, s), g in M.groupby(['cohort', 'animal', 'session']):
         if (coh, a, s) not in hs: continue
-        rears  = [(r.t_start, r.t_end) for r in g[g.label == 'rear_chirp'].itertuples()]
+        rears  = [(r.t_start, r.t_end) for r in g[g.label == 'rear_sound'].itertuples()]
         grooms = [(r.t_start, r.t_end) for r in g[g.label == 'grooming_eating'].itertuples()]
         vv = VIS[(VIS.cohort == coh) & (VIS.animal == a) & (VIS.session.astype(str) == str(s))] if len(VIS) else VIS.iloc[:0]
         visits = [(v.t_start, v.t_end, getattr(v, 'tile', '')) for v in vv.itertuples()]

@@ -1,6 +1,6 @@
 """hscam_pose.pipeline — load sessions through arena, cached; session lookups.
 
-The notebook's §0.5 (run_pipeline_lite, chirp-cache patch), §0.9 (cached loader) and
+The notebook's §0.5 (run_pipeline_lite, sound-cache patch), §0.9 (cached loader) and
 §0.13 (lookups), plus sess_hours from §0.4.  The cache folder and flags are the
 notebook's choices: its CONFIG cell passes them in with configure().
 """
@@ -32,14 +32,14 @@ def configure(**settings):
 # ============================================================================
 def run_pipeline_lite(ccf_files, *, require_triggers=True, verbose=False):
     hd  = preprocess.load_label_trim_process(ccf_files, add_labels=True, verbose=verbose)
-    cc  = events.build_chirp_cache(ccf_files, hunt_data=hd)
+    cc  = events.build_sound_cache(ccf_files, hunt_data=hd)
     tc  = events.build_trigger_cache(ccf_files, hunt_data=hd)
     rt  = visits.build_release_tiles_map(ccf_files, priority='first')
     hsc = pose.build_hs_label_cache(hd, verbose=verbose)
     fg, fr, sess_hs = pose.detect_rear_groom_bouts(hd, cc, hs_label_cache=hsc, verbose=verbose)
     sess_w_trig = {k for k, v in tc.items() if len(v) > 0}
     keys_complete = (set(hd.keys()) & sess_hs & sess_w_trig) if require_triggers else (set(hd.keys()) & sess_hs)
-    return dict(hunt_data=hd, chirp_cache=cc, trigger_cache=tc, rt_map=rt,
+    return dict(hunt_data=hd, sound_cache=cc, trigger_cache=tc, rt_map=rt,
                 fb_groom=fg, fb_rear=fr, sessions_with_hs=sess_hs, keys_complete=keys_complete)
 
 def summary_lite(b, name):
@@ -49,24 +49,24 @@ def summary_lite(b, name):
 
 
 # ============================================================================
-# patch_chirp_cache_from_chirped — recover chirps for sessions whose source CCF
-# had an empty `chirp_loc`, WITHOUT overwriting the source's rear + sound rule.
+# patch_sound_cache_from_sounded — recover sounds for sessions whose source CCF
+# had an empty `sound_loc`, WITHOUT overwriting the source's rear + sound rule.
 #
 # The rear -> RC decision belongs to pose.py: a rear's [start,end] is padded by
-# POSE_CHIRP_EXTEND (=2) frames into [chirp_start_time, chirp_end_time], and
-# n_chirps = # RAW chirp times inside that padded window
-# (pose.assign_chirps_to_pose_bouts). The OLD notebook version broke this twice:
-# it counted chirp-bout MIDPOINTS (not raw chirps) against the UNPADDED span.
+# POSE_SOUND_EXTEND (=2) frames into [sound_start_time, sound_end_time], and
+# n_sounds = # RAW sound times inside that padded window
+# (pose.assign_sounds_to_pose_bouts). The OLD notebook version broke this twice:
+# it counted sound-bout MIDPOINTS (not raw sounds) against the UNPADDED span.
 #
-# Fix: (1) recover raw per-chirp TIMES from the `chirped` column, and
+# Fix: (1) recover raw per-sound TIMES from the `sounded` column, and
 #      (2) recount every rear with the SOURCE function, so the +-2 frame window
 #          is honoured and no definition is duplicated in the notebook.
 # ============================================================================
-def _extract_chirp_times(df, col='chirped'):
-    """Raw chirp TIMES: the relative_time of every frame where `col` > 0.
+def _extract_sound_times(df, col='sounded'):
+    """Raw sound TIMES: the relative_time of every frame where `col` > 0.
 
-    Returns a chirp_cache-shaped frame with one row per CHIRPING FRAME (raw),
-    NOT one row per bout. `assign_chirps_to_pose_bouts` expects raw chirp times.
+    Returns a sound_cache-shaped frame with one row per SOUNDING FRAME (raw),
+    NOT one row per bout. `assign_sounds_to_pose_bouts` expects raw sound times.
     """
     if col not in df.columns:
         return pd.DataFrame(columns=['relative_time'])
@@ -77,32 +77,32 @@ def _extract_chirp_times(df, col='chirped'):
     return pd.DataFrame({'relative_time': t})
 
 
-def patch_chirp_cache_from_chirped(bundle, keys=None, verbose=True):
-    """For (session, animal) keys with 0 chirps in chirp_loc, rebuild the chirp
-    cache from the `chirped` column (RAW chirp times) and recount n_chirps on
-    every rear via the SOURCE rule (pose.assign_chirps_to_pose_bouts, +-2 frame
-    padded window). Mutates bundle['chirp_cache'] and bundle['fb_rear'] in place;
+def patch_sound_cache_from_sounded(bundle, keys=None, verbose=True):
+    """For (session, animal) keys with 0 sounds in sound_loc, rebuild the sound
+    cache from the `sounded` column (RAW sound times) and recount n_sounds on
+    every rear via the SOURCE rule (pose.assign_sounds_to_pose_bouts, +-2 frame
+    padded window). Mutates bundle['sound_cache'] and bundle['fb_rear'] in place;
     returns the patched keys.
     """
     hd = bundle['hunt_data']
-    cc = bundle['chirp_cache']
+    cc = bundle['sound_cache']
     fr = bundle['fb_rear']
     if keys is None:
         keys = bundle['keys_complete']
 
     silent_keys = [k for k in keys if len(cc.get(k, [])) == 0]
     if verbose:
-        print(f"Patching {len(silent_keys)} silent sessions (0 chirps in chirp_loc)...\n")
+        print(f"Patching {len(silent_keys)} silent sessions (0 sounds in sound_loc)...\n")
 
     for k in silent_keys:
         if k not in hd:
             continue
-        new = _extract_chirp_times(hd[k], col='chirped')
-        if len(new) == 0 and 'chirp_bouts' in hd[k].columns:
-            new = _extract_chirp_times(hd[k], col='chirp_bouts')
+        new = _extract_sound_times(hd[k], col='sounded')
+        if len(new) == 0 and 'sound_bouts' in hd[k].columns:
+            new = _extract_sound_times(hd[k], col='sound_bouts')
         cc[k] = new
         if verbose:
-            print(f"  {k[1]}/{k[0]}: extracted {len(new)} raw chirp frames")
+            print(f"  {k[1]}/{k[0]}: extracted {len(new)} raw sound frames")
 
     # recount with the SOURCE function so the +-2 frame padded window is used
     patched = 0
@@ -115,17 +115,17 @@ def patch_chirp_cache_from_chirped(bundle, keys=None, verbose=True):
             sub = fr[mask]
             if len(sub) == 0:
                 continue
-            counts = pose.assign_chirps_to_pose_bouts(ct, sub)  # +-2 frame padded
-            fr.loc[sub.index, 'n_chirps'] = counts
+            counts = pose.assign_sounds_to_pose_bouts(ct, sub)  # +-2 frame padded
+            fr.loc[sub.index, 'n_sounds'] = counts
             patched += int((counts > 0).sum())
     if verbose:
-        print(f"\n{patched} rear bouts now have >=1 chirp "
-              f"(source rule: +-{pose.POSE_CHIRP_EXTEND} frame padded window, raw chirps)")
+        print(f"\n{patched} rear bouts now have >=1 sound "
+              f"(source rule: +-{pose.POSE_SOUND_EXTEND} frame padded window, raw sounds)")
     return silent_keys
 
 
 # ============================================================================
-# Cached cohort loader — wraps run_pipeline_lite + patch_chirp_cache_from_chirped
+# Cached cohort loader — wraps run_pipeline_lite + patch_sound_cache_from_sounded
 # ============================================================================
 
 def load_cohort(name, sessions, require_triggers):
@@ -142,7 +142,7 @@ def load_cohort(name, sessions, require_triggers):
                              animal_list=sorted({a for s, a in want}))
     b = run_pipeline_lite({k: v for k, v in ccf.items() if k in want},
                           require_triggers=require_triggers)
-    patch_chirp_cache_from_chirped(b, keys=b['keys_complete'])
+    patch_sound_cache_from_sounded(b, keys=b['keys_complete'])
     summary_lite(b, name)
     print(f"[{name:14}] BUILT in {time.time()-t0:.0f}s")
     if USE_CACHE:
@@ -154,7 +154,7 @@ def load_cohort(name, sessions, require_triggers):
     return b
 
 
-# ---- session lookups: triggers / chirps / duration ----
+# ---- session lookups: triggers / sounds / duration ----
 def trig_lookup(coh, s, a):
     tc = BUNDLES[coh]['trigger_cache'].get((s, a))
     return sorted(float(t) for t in tc['relative_time'].values) if tc is not None and len(tc) else []
