@@ -41,9 +41,9 @@ Open a notebook in `notebooks/` and run all cells. Figures are saved to
 | `supplementary_figure_methods_speaker_calibration` | speaker calibration | `sound_calibration.csv` |
 
 To run `Figure_2_3_4_associated_supplementary` on other sessions, edit §0.2 (animals,
-cohorts) and §0.4 (session lists). Processed sessions are cached in `_pipeline_cache/`
+cohorts) and **§0.4 (session lists)**. Processed sessions are cached in `_pipeline_cache/`
 (not tracked). If a data file changes but the session list does not, set
-`FORCE_RELOAD = True` in §0.2 for one run.
+`FORCE_RELOAD = True` in **§0.2 for one run**.
 
 ## Code
 
